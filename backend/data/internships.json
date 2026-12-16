@@ -1,0 +1,67 @@
+[
+  {
+    "internship_id": "int_001",
+    "title": "Machine Learning Intern",
+    "company": "NeuralScale AI",
+    "location": "Bengaluru / Hybrid",
+    "role_id": "ml_engineer",
+    "required_skills": ["Python", "Machine Learning", "Statistics"],
+    "preferred_skills": ["PyTorch", "Deep Learning", "SQL"],
+    "eligible_degrees": ["B.Tech", "B.E.", "M.Tech", "B.Sc"],
+    "eligible_grad_years": [2026, 2027, 2028],
+    "stipend": "₹35,000/month",
+    "duration": "6 Months"
+  },
+  {
+    "internship_id": "int_002",
+    "title": "Generative AI & LLM Engineering Intern",
+    "company": "CloudNova Labs",
+    "location": "Remote",
+    "role_id": "ai_backend_dev",
+    "required_skills": ["Python", "REST APIs", "Git"],
+    "preferred_skills": ["FastAPI", "LLMs", "AWS Bedrock", "LangChain"],
+    "eligible_degrees": ["B.Tech", "B.E.", "M.Tech", "MCA"],
+    "eligible_grad_years": [2026, 2027],
+    "stipend": "₹40,000/month",
+    "duration": "3 Months"
+  },
+  {
+    "internship_id": "int_003",
+    "title": "Full-Stack Web Developer Intern",
+    "company": "PixelCraft Systems",
+    "location": "Pune / Hybrid",
+    "role_id": "fullstack_dev",
+    "required_skills": ["JavaScript", "React", "HTML/CSS", "Git"],
+    "preferred_skills": ["Node.js", "SQL", "Tailwind CSS"],
+    "eligible_degrees": ["B.Tech", "B.E.", "BCA", "MCA", "B.Sc"],
+    "eligible_grad_years": [2026, 2027, 2028],
+    "stipend": "₹25,000/month",
+    "duration": "4 Months"
+  },
+  {
+    "internship_id": "int_004",
+    "title": "Data Science & Analytics Intern",
+    "company": "FinSight Analytics",
+    "location": "Hyderabad / Onsite",
+    "role_id": "data_scientist",
+    "required_skills": ["Python", "SQL", "Pandas"],
+    "preferred_skills": ["Machine Learning", "Statistics", "Power BI"],
+    "eligible_degrees": ["B.Tech", "B.E.", "B.Sc", "M.Sc"],
+    "eligible_grad_years": [2026, 2027],
+    "stipend": "₹30,000/month",
+    "duration": "6 Months"
+  },
+  {
+    "internship_id": "int_005",
+    "title": "Cloud & DevOps Intern",
+    "company": "InfraStack Cloud",
+    "location": "Remote",
+    "role_id": "cloud_devops",
+    "required_skills": ["Linux", "Git", "Networking"],
+    "preferred_skills": ["AWS", "Docker", "CI/CD"],
+    "eligible_degrees": ["B.Tech", "B.E.", "BCA", "MCA"],
+    "eligible_grad_years": [2026, 2027],
+    "stipend": "₹28,000/month",
+    "duration": "6 Months"
+  }
+]

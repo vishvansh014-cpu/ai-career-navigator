@@ -1,0 +1,52 @@
+[
+  {
+    "role_id": "ml_engineer",
+    "title": "Machine Learning Engineer",
+    "domain": "Artificial Intelligence",
+    "description": "Builds, trains, and deploys production machine learning and deep learning models.",
+    "core_skills": ["Python", "Machine Learning", "Deep Learning", "PyTorch", "SQL", "Statistics"],
+    "bonus_skills": ["Docker", "AWS", "MLOps", "FastAPI", "TensorFlow"],
+    "eligible_degrees": ["B.Tech", "B.E.", "M.Tech", "B.Sc", "MCA"],
+    "min_grad_year": 2025
+  },
+  {
+    "role_id": "fullstack_dev",
+    "title": "Full-Stack Software Engineer",
+    "domain": "Web Development",
+    "description": "Develops end-to-end web applications covering frontend interfaces, backend APIs, and databases.",
+    "core_skills": ["JavaScript", "React", "Node.js", "SQL", "Git", "HTML/CSS"],
+    "bonus_skills": ["TypeScript", "Docker", "AWS", "Python", "Tailwind CSS"],
+    "eligible_degrees": ["B.Tech", "B.E.", "BCA", "MCA", "B.Sc"],
+    "min_grad_year": 2025
+  },
+  {
+    "role_id": "data_scientist",
+    "title": "Data Scientist",
+    "domain": "Data & Analytics",
+    "description": "Extracts actionable business insights using statistical modeling, data visualization, and machine learning.",
+    "core_skills": ["Python", "SQL", "Statistics", "Machine Learning", "Pandas", "Data Visualization"],
+    "bonus_skills": ["R", "Power BI", "Tableau", "BigQuery", "Spark"],
+    "eligible_degrees": ["B.Tech", "B.E.", "M.Tech", "B.Sc", "M.Sc"],
+    "min_grad_year": 2025
+  },
+  {
+    "role_id": "cloud_devops",
+    "title": "Cloud & DevOps Engineer",
+    "domain": "Cloud Infrastructure",
+    "description": "Automates CI/CD pipelines, manages cloud infrastructure, and ensures scalable deployments.",
+    "core_skills": ["Linux", "AWS", "Docker", "Git", "CI/CD", "Networking"],
+    "bonus_skills": ["Kubernetes", "Terraform", "Python", "Bash", "Monitoring"],
+    "eligible_degrees": ["B.Tech", "B.E.", "BCA", "MCA"],
+    "min_grad_year": 2025
+  },
+  {
+    "role_id": "ai_backend_dev",
+    "title": "AI Application Developer",
+    "domain": "Artificial Intelligence",
+    "description": "Integrates LLMs, RAG pipelines, and AI APIs into scalable backend services and user products.",
+    "core_skills": ["Python", "FastAPI", "REST APIs", "LLMs", "Git", "SQL"],
+    "bonus_skills": ["AWS Bedrock", "LangChain", "Vector Databases", "React", "Docker"],
+    "eligible_degrees": ["B.Tech", "B.E.", "M.Tech", "MCA"],
+    "min_grad_year": 2025
+  }
+]
