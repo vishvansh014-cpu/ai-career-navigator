@@ -184,6 +184,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-950 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] text-slate-100 font-sans">
       {/* Top Navbar */}
+      <ThreeBackground />
       <header className="border-b border-slate-800 bg-slate-900/85 backdrop-blur sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
