@@ -31,6 +31,37 @@ const API_URL = "http://127.0.0.1:8000/api/analyze";
 
 // Horizontal offsets (in % of path width) to create the winding S-curve like a level map
 const CURVE_OFFSETS = [50, 22, 50, 78, 50, 22, 50, 78];
+// Generates live, pre-filtered internship search links for each platform
+const getPlatformLinks = (roleTitle) => {
+  const encoded = encodeURIComponent(roleTitle);
+  const slug = roleTitle
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+  return [
+    {
+      name: "LinkedIn",
+      url: `https://www.linkedin.com/jobs/search/?keywords=${encoded}&f_E=1&f_JT=I`,
+      style: "bg-sky-500/10 text-sky-400 border-sky-500/30 hover:bg-sky-500/20",
+    },
+    {
+      name: "Internshala",
+      url: `https://internshala.com/internships/${slug}-internship/`,
+      style: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30 hover:bg-cyan-500/20",
+    },
+    {
+      name: "Unstop",
+      url: `https://unstop.com/internships?searchTerm=${encoded}`,
+      style: "bg-amber-500/10 text-amber-400 border-amber-500/30 hover:bg-amber-500/20",
+    },
+    {
+      name: "Naukri",
+      url: `https://www.naukri.com/${slug}-jobs?experience=0`,
+      style: "bg-indigo-500/10 text-indigo-300 border-indigo-500/30 hover:bg-indigo-500/20",
+    },
+  ];
+};
 
 export default function App() {
   const [degree, setDegree] = useState("B.Tech AIML");
