@@ -162,4 +162,4 @@ export default function ThreeBackground() {
       className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_#1e1b4b_0%,_#090d16_50%,_#020617_100%)]"
     />
   );
-}   
+}
