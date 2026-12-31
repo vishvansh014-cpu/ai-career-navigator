@@ -181,11 +181,13 @@ export default function App() {
         .length
     : 0;
 
-  return (
-    <div className="min-h-screen bg-slate-950 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] text-slate-100 font-sans">
+return (
+    <div className="min-h-screen relative text-slate-100 font-sans overflow-x-clip">
+      {/* Animated 3D Three.js Background */}
+      <ThreeBackground />
+
       {/* Top Navbar */}
-    
-      <header className="border-b border-slate-800 bg-slate-900/85 backdrop-blur sticky top-0 z-30">
+      <header className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-indigo-600 rounded-lg shadow-lg shadow-indigo-600/30">
