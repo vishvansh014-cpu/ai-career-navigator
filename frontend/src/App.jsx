@@ -611,51 +611,101 @@ export default function App() {
               )}
 
               {/* Eligibility-Filtered Internships */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <h3 className="text-base font-semibold text-white mb-4 flex items-center gap-2">
-                  <Briefcase className="w-5 h-5 text-indigo-400" />
-                  Eligibility-Matched Internships ({results.matched_internships.length})
-                </h3>
+              {/* Eligibility-Filtered Internships + Direct Platform Links */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                  <div>
+                    <h3 className="text-base font-semibold text-white flex items-center gap-2">
+                      <Briefcase className="w-5 h-5 text-indigo-400" />
+                      Eligibility-Matched Internships ({results.matched_internships.length})
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Jump directly to live listings on LinkedIn, Internshala, Unstop & Naukri
+                    </p>
+                  </div>
+
+                  {/* Quick-search live bar for the currently selected Career Role */}
+                  {activeRole && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] text-slate-400 mr-1">
+                        Live {activeRole.title}:
+                      </span>
+                      {getPlatformLinks(`${activeRole.title} Intern`).map((platform) => (
+                        <a
+                          key={platform.name}
+                          href={platform.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full border transition ${platform.style}`}
+                        >
+                          {platform.name}
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {results.matched_internships.map((job) => (
                     <div
                       key={job.internship_id}
-                      className="bg-slate-950 border border-slate-800 rounded-xl p-4"
+                      className="bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl p-4 flex flex-col justify-between transition"
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <h4 className="font-semibold text-white text-sm">{job.title}</h4>
-                          <p className="text-xs text-slate-400">
-                            {job.company} • {job.location}
-                          </p>
-                        </div>
-                        <span className="text-xs font-bold text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded">
-                          {job.readiness_score}% Ready
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-3 text-xs text-slate-400 mt-3">
-                        <span>{job.stipend}</span>
-                        <span>•</span>
-                        <span>{job.duration}</span>
-                        <span>•</span>
-                        <span
-                          className={
-                            job.eligibility_status === "Ready to Apply"
-                              ? "text-emerald-400"
-                              : "text-amber-400"
-                          }
-                        >
-                          {job.eligibility_status}
-                        </span>
-                      </div>
-                      {job.missing_skills.length > 0 && (
-                        <p className="text-xs text-slate-500 mt-2">
-                          To improve odds:{" "}
-                          <span className="text-slate-300">
-                            {job.missing_skills.join(", ")}
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <h4 className="font-semibold text-white text-sm">{job.title}</h4>
+                            <p className="text-xs text-slate-400">
+                              {job.company} • {job.location}
+                            </p>
+                          </div>
+                          <span className="text-xs font-bold text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded shrink-0">
+                            {job.readiness_score}% Ready
                           </span>
-                        </p>
-                      )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 mt-3">
+                          <span>{job.stipend}</span>
+                          <span>•</span>
+                          <span>{job.duration}</span>
+                          <span>•</span>
+                          <span
+                            className={
+                              job.eligibility_status === "Ready to Apply"
+                                ? "text-emerald-400"
+                                : "text-amber-400"
+                            }
+                          >
+                            {job.eligibility_status}
+                          </span>
+                        </div>
+
+                        {job.missing_skills.length > 0 && (
+                          <p className="text-xs text-slate-500 mt-2">
+                            To improve odds:{" "}
+                            <span className="text-slate-300">
+                              {job.missing_skills.join(", ")}
+                            </span>
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Direct Apply / Search Buttons per Card */}
+                      <div className="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        {getPlatformLinks(job.title).map((platform) => (
+                          <a
+                            key={platform.name}
+                            href={platform.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-md border transition ${platform.style}`}
+                          >
+                            {platform.name}
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </div>
