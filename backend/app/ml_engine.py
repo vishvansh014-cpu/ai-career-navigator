@@ -170,7 +170,7 @@ def analyze_student_profile(profile: StudentProfile) -> tuple[list[CareerRecomme
         if missing_core:
             explanation_parts.append(f"Focus next on {', '.join(missing_core[:3])} to unlock internship readiness.")
 
-        roadmap = generate_roadmap(role, matched_all, missing_core, missing_bonus, profile.experience_level)
+        roadmap = generate_ai_roadmap(role, matched_all, missing_core, missing_bonus, profile.experience_level)
 
         results.append(CareerRecommendation(
             role_id=role["role_id"],
