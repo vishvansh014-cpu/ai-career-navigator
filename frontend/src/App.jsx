@@ -208,7 +208,7 @@ return (
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <main className="relative z-10 max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* LEFT COLUMN: CONSTANT / STICKY STUDENT PROFILE */}
         <aside className="lg:col-span-4 lg:sticky lg:top-24 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
           <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
