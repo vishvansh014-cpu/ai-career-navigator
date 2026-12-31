@@ -159,7 +159,11 @@ export default function ThreeBackground() {
   return (
     <div
       ref={mountRef}
-      className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_#1e1b4b_0%,_#090d16_50%,_#020617_100%)]"
+      className="fixed inset-0 z-0 pointer-events-none"
+      style={{
+        background:
+          "radial-gradient(ellipse at top, #1e1b4b 0%, #090d16 50%, #020617 100%)",
+      }}
     />
   );
 }
