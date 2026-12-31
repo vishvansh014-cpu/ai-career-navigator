@@ -14,6 +14,20 @@ import {
   ChevronDown,
 } from "lucide-react";
 
+import {
+  Compass,
+  CheckCircle2,
+  AlertCircle,
+  BookOpen,
+  Briefcase,
+  Sparkles,
+  Plus,
+  X,
+  Trophy,
+  ChevronDown,
+  ExternalLink,
+} from "lucide-react";
+
 const API_URL = "http://127.0.0.1:8000/api/analyze";
 
 // Horizontal offsets (in % of path width) to create the winding S-curve like a level map
