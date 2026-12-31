@@ -8,67 +8,102 @@ export default function ThreeBackground() {
     const container = mountRef.current;
     if (!container) return;
 
-    // Scene, Camera, Renderer
+    // Scene, Fog (adds subtle depth), Camera, Renderer
     const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x020617, 0.0022);
+
     const camera = new THREE.PerspectiveCamera(
-      60,
+      55,
       window.innerWidth / window.innerHeight,
       1,
       1000
     );
-    camera.position.z = 220;
+    camera.position.z = 260;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
-    // Create 3D Floating Particles (Neural Stars)
-    const particleCount = 120;
+    // Create a soft circular sprite so particles aren't sharp squares
+    const createCircleTexture = () => {
+      const size = 64;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const gradient = ctx.createRadialGradient(
+        size / 2,
+        size / 2,
+        0,
+        size / 2,
+        size / 2,
+        size / 2
+      );
+      gradient.addColorStop(0, "rgba(165, 180, 252, 1)"); // soft indigo-300
+      gradient.addColorStop(0.4, "rgba(129, 140, 248, 0.5)");
+      gradient.addColorStop(1, "rgba(129, 140, 248, 0)");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+      return new THREE.CanvasTexture(canvas);
+    };
+
+    const particleTexture = createCircleTexture();
+
+    // Subtle Floating Nodes
+    const particleCount = 65;
     const positions = new Float32Array(particleCount * 3);
     const velocities = [];
 
     for (let i = 0; i < particleCount; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 420;
+      positions[i * 3] = (Math.random() - 0.5) * 460;
       positions[i * 3 + 1] = (Math.random() - 0.5) * 320;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 200;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 180;
 
+      // Very slow, calm professional drift
       velocities.push({
-        x: (Math.random() - 0.5) * 0.25,
-        y: (Math.random() - 0.5) * 0.25,
-        z: (Math.random() - 0.5) * 0.15,
+        x: (Math.random() - 0.5) * 0.08,
+        y: (Math.random() - 0.5) * 0.08,
+        z: (Math.random() - 0.5) * 0.04,
       });
     }
 
     const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    particlesGeo.setAttribute(
+      "position",
+      new THREE.BufferAttribute(positions, 3)
+    );
 
     const particlesMat = new THREE.PointsMaterial({
-      color: 0x818cf8, // indigo-400
-      size: 2.8,
+      map: particleTexture,
+      size: 6,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.55,
+      depthWrite: false,
     });
 
     const particleSystem = new THREE.Points(particlesGeo, particlesMat);
     scene.add(particleSystem);
 
-    // Connecting Lines (AI Network Effect)
+    // Minimalist Connecting Lines
     const maxLines = particleCount * particleCount;
     const linePositions = new Float32Array(maxLines * 3);
     const lineGeo = new THREE.BufferGeometry();
-    lineGeo.setAttribute("position", new THREE.BufferAttribute(linePositions, 3));
+    lineGeo.setAttribute(
+      "position",
+      new THREE.BufferAttribute(linePositions, 3)
+    );
 
     const lineMat = new THREE.LineBasicMaterial({
-      color: 0x6366f1, // indigo-500
+      color: 0x6366f1,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.09, // very subtle
     });
 
     const linesMesh = new THREE.LineSegments(lineGeo, lineMat);
     scene.add(linesMesh);
 
-    // Mouse Parallax
+    // Gentle Mouse Parallax
     const mouse = { x: 0, y: 0 };
     const handleMouseMove = (e) => {
       mouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -86,7 +121,7 @@ export default function ThreeBackground() {
 
     // Animation Loop
     let animationFrameId;
-    const maxDistance = 68;
+    const maxDistance = 78;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
@@ -99,14 +134,12 @@ export default function ThreeBackground() {
         arr[i * 3 + 1] += velocities[i].y;
         arr[i * 3 + 2] += velocities[i].z;
 
-        // Bounce particles inside bounds
-        if (Math.abs(arr[i * 3]) > 210) velocities[i].x *= -1;
+        if (Math.abs(arr[i * 3]) > 230) velocities[i].x *= -1;
         if (Math.abs(arr[i * 3 + 1]) > 160) velocities[i].y *= -1;
-        if (Math.abs(arr[i * 3 + 2]) > 100) velocities[i].z *= -1;
+        if (Math.abs(arr[i * 3 + 2]) > 90) velocities[i].z *= -1;
       }
       posAttr.needsUpdate = true;
 
-      // Update connecting lines
       let lineIndex = 0;
       const lineArr = lineGeo.attributes.position.array;
 
@@ -115,55 +148,4 @@ export default function ThreeBackground() {
           const dx = arr[i * 3] - arr[j * 3];
           const dy = arr[i * 3 + 1] - arr[j * 3 + 1];
           const dz = arr[i * 3 + 2] - arr[j * 3 + 2];
-          const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-
-          if (dist < maxDistance) {
-            lineArr[lineIndex++] = arr[i * 3];
-            lineArr[lineIndex++] = arr[i * 3 + 1];
-            lineArr[lineIndex++] = arr[i * 3 + 2];
-            lineArr[lineIndex++] = arr[j * 3];
-            lineArr[lineIndex++] = arr[j * 3 + 1];
-            lineArr[lineIndex++] = arr[j * 3 + 2];
-          }
-        }
-      }
-      lineGeo.setDrawRange(0, lineIndex / 3);
-      lineGeo.attributes.position.needsUpdate = true;
-
-      // Smooth camera parallax toward mouse
-      camera.position.x += (mouse.x * 28 - camera.position.x) * 0.03;
-      camera.position.y += (mouse.y * 20 - camera.position.y) * 0.03;
-      camera.lookAt(scene.position);
-
-      scene.rotation.y += 0.0008;
-      renderer.render(scene, camera);
-    };
-
-    animate();
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("resize", handleResize);
-      renderer.dispose();
-      particlesGeo.dispose();
-      particlesMat.dispose();
-      lineGeo.dispose();
-      lineMat.dispose();
-      if (container.contains(renderer.domElement)) {
-        container.removeChild(renderer.domElement);
-      }
-    };
-  }, []);
-
-  return (
-    <div
-      ref={mountRef}
-      className="fixed inset-0 z-0 pointer-events-none"
-      style={{
-        background:
-          "radial-gradient(ellipse at top, #1e1b4b 0%, #090d16 50%, #020617 100%)",
-      }}
-    />
-  );
-}
+          const dist = Math.sqrt(dx
