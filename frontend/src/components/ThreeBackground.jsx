@@ -148,4 +148,56 @@ export default function ThreeBackground() {
           const dx = arr[i * 3] - arr[j * 3];
           const dy = arr[i * 3 + 1] - arr[j * 3 + 1];
           const dz = arr[i * 3 + 2] - arr[j * 3 + 2];
-          const dist = Math.sqrt(dx
+          const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+          if (dist < maxDistance) {
+            lineArr[lineIndex++] = arr[i * 3];
+            lineArr[lineIndex++] = arr[i * 3 + 1];
+            lineArr[lineIndex++] = arr[i * 3 + 2];
+            lineArr[lineIndex++] = arr[j * 3];
+            lineArr[lineIndex++] = arr[j * 3 + 1];
+            lineArr[lineIndex++] = arr[j * 3 + 2];
+          }
+        }
+      }
+      lineGeo.setDrawRange(0, lineIndex / 3);
+      lineGeo.attributes.position.needsUpdate = true;
+
+      // Subtle camera easing
+      camera.position.x += (mouse.x * 14 - camera.position.x) * 0.02;
+      camera.position.y += (mouse.y * 10 - camera.position.y) * 0.02;
+      camera.lookAt(scene.position);
+
+      scene.rotation.y += 0.00025;
+      renderer.render(scene, camera);
+    };
+
+    animate();
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("resize", handleResize);
+      renderer.dispose();
+      particleTexture.dispose();
+      particlesGeo.dispose();
+      particlesMat.dispose();
+      lineGeo.dispose();
+      lineMat.dispose();
+      if (container.contains(renderer.domElement)) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  return (
+    <div
+      ref={mountRef}
+      className="fixed inset-0 z-0 pointer-events-none"
+      style={{
+        background:
+          "radial-gradient(ellipse at 50% 0%, #172038 0%, #090e1a 55%, #020617 100%)",
+      }}
+    />
+  );
+}
